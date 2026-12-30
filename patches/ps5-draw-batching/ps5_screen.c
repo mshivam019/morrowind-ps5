@@ -1076,6 +1076,7 @@ ps5_core_render_target_format(enum pipe_format format)
    case PIPE_FORMAT_R8_SNORM:
    case PIPE_FORMAT_R8G8_UNORM:
    case PIPE_FORMAT_R8G8_SNORM:
+   case PIPE_FORMAT_B8G8R8A8_UNORM:
    case PIPE_FORMAT_R8G8B8A8_UNORM:
    case PIPE_FORMAT_R8G8B8A8_SNORM:
    case PIPE_FORMAT_R8G8B8A8_SRGB:
@@ -1124,6 +1125,7 @@ ps5_render_target_format(enum pipe_format format)
    if (PS5_ENABLE_CORE_RENDER_FORMATS_CANDIDATE)
       return ps5_core_render_target_format(format);
    return format == PIPE_FORMAT_R8G8B8A8_UNORM ||
+          format == PIPE_FORMAT_B8G8R8A8_UNORM ||
           (PS5_ENABLE_FRAMEBUFFER_SRGB_CANDIDATE &&
            format == PIPE_FORMAT_R8G8B8A8_SRGB) ||
           (PS5_ENABLE_TEXTURE_RG_CANDIDATE &&
@@ -1239,6 +1241,7 @@ ps5_color_target_info(enum pipe_format format)
       return info;
    }
    switch (format) {
+   case PIPE_FORMAT_B8G8R8A8_UNORM: return UINT32_C(0x00008828);
    case PIPE_FORMAT_R8_UNORM: return UINT32_C(0x00008004);
    case PIPE_FORMAT_R8G8_UNORM: return UINT32_C(0x0000800c);
    case PIPE_FORMAT_R11G11B10_FLOAT: return UINT32_C(0x00060718);
@@ -5950,6 +5953,7 @@ ps5_is_format_supported(struct pipe_screen *screen, enum pipe_format format,
 
    if (PS5_ENABLE_CORE_RENDER_FORMATS_CANDIDATE &&
        !(bindings & PIPE_BIND_DISPLAY_TARGET) &&
+       !(format == PIPE_FORMAT_B8G8R8A8_UNORM && (bindings & PIPE_BIND_SAMPLER_VIEW)) &&
        ps5_core_render_target_format(format)) {
       const unsigned allowed = PIPE_BIND_RENDER_TARGET |
                                PIPE_BIND_SAMPLER_VIEW;
@@ -11284,8 +11288,9 @@ ps5_multidraw_eligible(const struct ps5_context *context,
                   context->framebuffer.zsbuf.last_layer)) ||
        (!depth_only &&
         (!target || target->base.target != PIPE_TEXTURE_2D ||
-         target->base.format != PIPE_FORMAT_R8G8B8A8_UNORM ||
-         surface->format != PIPE_FORMAT_R8G8B8A8_UNORM ||
+         (target->base.format != PIPE_FORMAT_R8G8B8A8_UNORM &&
+          target->base.format != PIPE_FORMAT_B8G8R8A8_UNORM) ||
+         surface->format != target->base.format ||
          target->base.nr_samples > 1 || target->base.nr_storage_samples > 1 ||
          target->render_staging_size || surface->level ||
          surface->first_layer || surface->last_layer)) ||
@@ -12387,7 +12392,8 @@ ps5_clear_gpu_color(struct ps5_context *context, unsigned buffers,
        target->base.nr_samples > 1 || target->base.nr_storage_samples > 1 ||
        target->render_staging_size || surface->level || surface->first_layer ||
        surface->last_layer ||
-       (surface->format != PIPE_FORMAT_R8G8B8A8_UNORM && surface->format != PIPE_FORMAT_R8_UNORM &&
+       (surface->format != PIPE_FORMAT_R8G8B8A8_UNORM &&
+        surface->format != PIPE_FORMAT_B8G8R8A8_UNORM && surface->format != PIPE_FORMAT_R8_UNORM &&
         surface->format != PIPE_FORMAT_R8G8_UNORM && surface->format != PIPE_FORMAT_R16G16B16A16_FLOAT) ||
        target->base.format != surface->format ||
        context->framebuffer.width != ps5_surface_width(surface) ||
@@ -12450,7 +12456,8 @@ ps5_clear_gpu_color(struct ps5_context *context, unsigned buffers,
    /* Only this validated color operation may defer its internal fan. The
     * caller has already completed any CPU depth/stencil part of a mixed clear. */
    context->deferred_clear = buffers == PIPE_CLEAR_COLOR0 && !scissor_state &&
-                                  surface->format == PIPE_FORMAT_R8G8B8A8_UNORM;
+                                  (surface->format == PIPE_FORMAT_R8G8B8A8_UNORM ||
+                                   surface->format == PIPE_FORMAT_B8G8R8A8_UNORM);
    if (scissor_state) {
       struct pipe_surface selected = *surface;
       util_blitter_clear_render_target(blitter, &selected, &quantized,

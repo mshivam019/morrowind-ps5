@@ -4,10 +4,10 @@ Use Linux or WSL2, Clang/LLVM 18 wrappers, CMake, Ninja, Python 3, Bash, Git, pa
 
 ## Dependency layout
 
-The repository contains PS5 changes rather than vendored upstream engines. The release’s `morrowind-ps5-v1.0.1-source.tar.gz` includes actual source snapshots, already carrying the changes used for the build:
+The repository contains PS5 changes rather than vendored upstream engines. The release’s `morrowind-ps5-v1.0.2-source.tar.gz` includes actual source snapshots, already carrying the changes used for the build:
 
 ```text
-morrowind-ps5-v1.0.1-source/
+morrowind-ps5-v1.0.2-source/
   port/                         this repository
     openmw/                     patched OpenMW 0.51.0
     deps/                       engine library source trees and SDL source/integration

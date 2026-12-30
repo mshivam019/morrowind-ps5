@@ -161,7 +161,7 @@ def main():
     # Title metadata and launcher art.
     param = json.loads((GL_ROOT / "native-app/param.json").read_text())
     param.update(titleId=TITLE_ID, conceptId=TITLE_ID[4:], contentId=CONTENT_ID,
-                 downloadDataSize=1024, contentVersion="01.000.001")
+                 downloadDataSize=1024, contentVersion="01.000.002")
     if args.probe:
         param.update(titleId="PPSA99631", conceptId="99631", contentId="UP9000-PPSA99631_00-OPENMWGFXTEST000")
     language = param["localizedParameters"]["defaultLanguage"]

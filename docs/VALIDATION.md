@@ -1,5 +1,12 @@
 # Release validation
 
+## v1.0.2
+
+Built and checked on a computer. This version has not been run on a console.
+
+- The screen buffer now uses BGRA, the byte order the PS5 video output reads. It was RGBA, which swapped red and blue. This is the fix for the blue tint in issue #1.
+- `A_Console` can be assigned to a controller button in Options > Controls > Controller.
+
 ## v1.0.1
 
 The user confirmed that loading a save and choosing Exit returns to the PS5 home screen without an error. This fixes a shutdown use-after-free in emulated thread-local storage and uses the PS5 system exit request after normal engine cleanup. The 16-thread regression test passes under AddressSanitizer and UndefinedBehaviorSanitizer; original cleanup timing fails the same test.

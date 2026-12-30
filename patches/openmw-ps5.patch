@@ -238,7 +238,7 @@ diff --git a/apps/openmw/mwinput/bindingsmanager.cpp b/apps/openmw/mwinput/bindi
 index ac5d9b5..b9b17e1 100644
 --- a/apps/openmw/mwinput/bindingsmanager.cpp
 +++ b/apps/openmw/mwinput/bindingsmanager.cpp
-@@ -375,7 +375,13 @@ namespace MWInput
+@@ -375,7 +375,13 @@
          defaultButtonBindings[A_TogglePOV] = SDL_CONTROLLER_BUTTON_RIGHTSTICK;
          defaultButtonBindings[A_Inventory] = SDL_CONTROLLER_BUTTON_B;
          defaultButtonBindings[A_GameMenu] = SDL_CONTROLLER_BUTTON_START;
@@ -252,6 +252,17 @@ index ac5d9b5..b9b17e1 100644
  
          std::map<int, int> defaultAxisBindings;
          defaultAxisBindings[A_MoveForwardBackward] = SDL_CONTROLLER_AXIS_LEFTY;
+@@ -587,8 +593,8 @@
+     {
+         static const std::initializer_list<int> actions{ A_MoveForward, A_MoveBackward, A_MoveLeft, A_MoveRight,
+             A_TogglePOV, A_ZoomIn, A_ZoomOut, A_Sneak, A_Activate, A_Use, A_ToggleWeapon, A_ToggleSpell, A_AutoMove,
+-            A_Jump, A_Inventory, A_Journal, A_Rest, A_QuickSave, A_QuickLoad, A_ToggleHUD, A_Screenshot,
+-            A_QuickKeysMenu, A_QuickKey1, A_QuickKey2, A_QuickKey3, A_QuickKey4, A_QuickKey5, A_QuickKey6, A_QuickKey7,
++            A_Jump, A_Inventory, A_Journal, A_Rest, A_Console, A_QuickSave, A_QuickLoad, A_ToggleHUD,
++            A_Screenshot, A_QuickKeysMenu, A_QuickKey1, A_QuickKey2, A_QuickKey3, A_QuickKey4, A_QuickKey5, A_QuickKey6, A_QuickKey7,
+             A_QuickKey8, A_QuickKey9, A_QuickKey10, A_CycleSpellLeft, A_CycleSpellRight, A_CycleWeaponLeft,
+             A_CycleWeaponRight };
+ 
 diff --git a/components/CMakeLists.txt b/components/CMakeLists.txt
 index a2131b8..92a9dfd 100644
 --- a/components/CMakeLists.txt

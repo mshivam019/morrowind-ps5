@@ -8,7 +8,7 @@ store updates; older packaged instructions may describe the developer's M.2 setu
 
 A native PS5 port of [OpenMW 0.51.0](https://github.com/OpenMW/openmw), the open-source Morrowind engine, using the PS5 OpenGL runtime. Companion project to [Ocarina of Time](https://github.com/mshivam019/oot64-ps5) and [Majora’s Mask](https://github.com/mshivam019/tmm64-ps5) for PS5.
 
-[Download v1.0.1](https://github.com/mshivam019/morrowind-ps5/releases/tag/v1.0.1) · [Console setup](docs/CONSOLE-SETUP.md) · [Build from source](docs/BUILDING.md)
+[Download v1.0.2](https://github.com/mshivam019/morrowind-ps5/releases/tag/v1.0.2) · [Console setup](docs/CONSOLE-SETUP.md) · [Build from source](docs/BUILDING.md)
 
 ## Features
 
@@ -21,7 +21,7 @@ A native PS5 port of [OpenMW 0.51.0](https://github.com/OpenMW/openmw), the open
 - Native submission batching and asynchronous batch preparation through the patched PS5 OpenGL driver.
 - Original game textures by default.
 
-**v1.0.1 is the first stable release.** New Game uses the original opening and character-creation flow, with Sony's native keyboard for name entry. The interface is scaled to 150% for TV use. Tested on PS5 firmware 9.00 with kstuff and ShadowMount. See [validation and known limits](docs/VALIDATION.md).
+**v1.0.2 fixes the blue tint.** New Game uses the original opening and character-creation flow, with Sony's native keyboard for name entry. The interface is scaled to 150% for TV use. Tested on PS5 firmware 9.00 with kstuff and ShadowMount. See [validation and known limits](docs/VALIDATION.md).
 
 ## Requirements
 
@@ -58,6 +58,10 @@ Configuration, saves and cache use the title’s `/download0` sandbox. Preserve 
 ## Controller menus
 
 The left stick moves the pointer. Cross on DualSense or A on Redgear selects; Circle or B goes back. L1/R1 switch the main Options tabs. Inside Controls, point at **Controller** with the left stick and press Cross/A to switch from Mouse and Keyboard.
+
+**Console on a controller:** open Options → Controls → Controller, find **Console** in the
+list and assign it to a button. It has no button by default. The PS5 keyboard opens for
+typing, and confirming it runs the command.
 
 ## Optional optimization mod
 
