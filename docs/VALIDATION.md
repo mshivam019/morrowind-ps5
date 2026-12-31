@@ -2,7 +2,7 @@
 
 ## v1.0.2
 
-Built and checked on a computer. This version has not been run on a console.
+The user confirmed on a PS5 that the colours are correct, using Morrowind with Bloodmoon and no Tribunal. The controller assignment has not been tested on a console.
 
 - The screen buffer now uses BGRA, the byte order the PS5 video output reads. It was RGBA, which swapped red and blue. This is the fix for the blue tint in issue #1.
 - `A_Console` can be assigned to a controller button in Options > Controls > Controller.
